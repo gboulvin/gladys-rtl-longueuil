@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b4f8a"/>
+  <rect y="400" width="800" height="134" fill="#083d6b"/>
+  <rect y="448" width="800" height="8" fill="#f2b705"/>
+  <!-- bus -->
+  <g transform="translate(400 255)">
+    <rect x="-190" y="-110" width="380" height="170" rx="26" fill="#ffffff"/>
+    <rect x="-190" y="-10" width="380" height="26" fill="#f2b705"/>
+    <g fill="#9fd0f5">
+      <rect x="-168" y="-88" width="70" height="64" rx="8"/>
+      <rect x="-84" y="-88" width="70" height="64" rx="8"/>
+      <rect x="0" y="-88" width="70" height="64" rx="8"/>
+      <rect x="84" y="-88" width="84" height="64" rx="8"/>
+    </g>
+    <circle cx="-190" cy="30" r="0" fill="none"/>
+    <circle cx="-195" cy="38" r="9" fill="#f2b705"/>
+    <circle cx="-110" cy="62" r="34" fill="#1d2733"/>
+    <circle cx="-110" cy="62" r="15" fill="#c9d3dd"/>
+    <circle cx="110" cy="62" r="34" fill="#1d2733"/>
+    <circle cx="110" cy="62" r="15" fill="#c9d3dd"/>
+  </g>
+  <!-- stop sign -->
+  <g transform="translate(690 130)">
+    <rect x="-5" y="0" width="10" height="190" fill="#c9d3dd"/>
+    <circle cx="0" cy="-6" r="42" fill="#f2b705"/>
+    <circle cx="0" cy="-6" r="32" fill="#0b4f8a"/>
+    <path d="M0 -24 V-4 L12 4" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="86" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="78" font-weight="700" fill="#ffffff">RTL Longueuil</text>
+  <text x="400" y="494" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#ffffff">Next bus departures</text>
+</svg>

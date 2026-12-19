@@ -13,5 +13,12 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the RTL Longueuil integration, created from the Gladys JavaScript template.
+- One read-only device per bus stop (up to 5, by the public stop code): minutes to the next bus, next departure, next line, upcoming departures. Departures are the scheduled times of the official RTL GTFS schedule, not live positions.
+- Scene trigger `departure_soon`, scene action `get_next_departures`, dashboard widget `next_departures` and a "Check the schedule" button in the configuration.
+- Descriptions and texts in English, French, German and Spanish; cover image.
+
+### Removed
+
+- The demo devices, weather provider and demo scene entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-rtl-longueuil/commits/main

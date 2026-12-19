@@ -1,45 +1,45 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the `config_schema` of
+// the manifest. This module provides the defaults and normalizes the received
+// object, so the rest of the code never has to deal with `undefined`.
 // -----------------------------------------------------------------------------
+
+// The most stops one installation follows: each one is a device polled every
+// minute, and the schedule read stays small.
+export const MAX_STOPS = 5;
 
 // Defaults: they MUST stay consistent with the `default` values declared in the
 // `config_schema` of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  stop_codes: '',
+  alert_minutes: 10,
 };
+
+/**
+ * Turn the free text typed by the user ("31001, 31002") into stop codes: the
+ * public codes printed on the signs, without duplicates, at most MAX_STOPS.
+ * @param {unknown} text
+ * @returns {string[]}
+ */
+export function parseStopCodes(text) {
+  const codes = String(text ?? '')
+    .split(/[\s,;]+/)
+    .filter((code) => /^[A-Za-z0-9_-]{1,20}$/.test(code));
+  return [...new Set(codes)].slice(0, MAX_STOPS);
+}
 
 /**
  * Merge the user config with the defaults.
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
+  const alert = Number(raw.alert_minutes ?? DEFAULT_CONFIG.alert_minutes);
   return {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    stop_codes: String(raw.stop_codes ?? DEFAULT_CONFIG.stop_codes),
+    alert_minutes: Number.isFinite(alert) ? Math.min(60, Math.max(1, alert)) : 10,
+    // Derived: the parsed list, which the rest of the code reads.
+    stops: parseStopCodes(raw.stop_codes),
   };
 }

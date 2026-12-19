@@ -1,6 +1,6 @@
 # RTL Longueuil
 
-Next Longueuil bus departures
+Next bus departures at your stops of the RTL (Réseau de transport de Longueuil, Québec, Canada).
 
 ## Installation
 
@@ -10,11 +10,22 @@ Next Longueuil bus departures
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+- **Stop codes**: up to 5 codes, separated by commas (for example `31001, 31002`). The code is printed on the stop sign.
+- **Alert delay**: the `departure_soon` trigger fires when a bus leaves within this many minutes (10 by default).
+
+Save, then use **Check the schedule** to see that every stop is found. Each stop then appears in the discovery tab as a device.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each stop is a read-only device with four values: minutes to the next bus, next departure time, next line and the list of upcoming departures. They are refreshed every minute.
+
+**Important**: the departures are the **scheduled times** of the official RTL schedule (GTFS open data), not live positions. Delays and cancellations are not reflected. The schedule is downloaded the first time, kept in the integration data, and checked for a newer version every 12 hours.
+
+## Scenes and dashboards
+
+- **Trigger "Bus leaving soon"** (`departure_soon`): fires once per bus within the alert delay. Filters: stop and line. Variables: line, stop name, destination, minutes left, departure time.
+- **Action "Get the next departures"** (`get_next_departures`): reads the next bus of a stop and returns `found`, `line`, `destination`, `minutes`, `time` and `summary` to the following actions of the scene.
+- **Widget "Next departures"**: the upcoming buses of a stop with the minutes left, and a refresh button. Pick the stop in the widget settings.
 
 ## Help
 
